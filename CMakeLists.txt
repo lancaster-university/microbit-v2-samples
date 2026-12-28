@@ -26,10 +26,6 @@ include(utils/cmake/JSONParser.cmake)
 include(utils/cmake/util.cmake)
 include(utils/cmake/colours.cmake)
 
-if (NOT "${BUILD_TOOL}" STRGREATER "")
-    set(BUILD_TOOL "CODAL")
-endif()
-
 #
 # Supress unecessary (and often inaccurate) validity check of the toolchain
 #
@@ -248,17 +244,7 @@ if("${SOURCE_FILES}" STREQUAL "")
     message(FATAL_ERROR "${BoldRed}No user application to build, please add a main.cpp at: ${PROJECT_SOURCE_DIR}/${CODAL_APP_SOURCE_DIR}${ColourReset}")
 endif()
 
-if ("${BUILD_TOOL}" STRGREATER "")
-    string(COMPARE EQUAL "${BUILD_TOOL}" "YOTTA" YOTTA_BUILD)
-    if (${YOTTA_BUILD})
-        include("${PROJECT_SOURCE_DIR}/utils/cmake/buildtools/yotta.cmake")
-    endif ()
-
-    string(COMPARE EQUAL "${BUILD_TOOL}" "CODAL" CODAL_BUILD)
-    if (${CODAL_BUILD})
-        include("${PROJECT_SOURCE_DIR}/utils/cmake/buildtools/codal.cmake")
-    endif()
-endif()
+include("${PROJECT_SOURCE_DIR}/utils/cmake/buildtools/codal.cmake")
 
 #
 # Supress the addition of implicit linker flags (such as -rdynamic)
