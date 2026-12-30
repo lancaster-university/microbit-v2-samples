@@ -241,7 +241,7 @@ void wake()
     }
     
     play_note(0);
-    // Clear display and set brightnes back to full.
+    // Clear display and set brightness back to full.
     uBit.display.image.clear();
     uBit.display.setBrightness(255);
     
@@ -590,7 +590,7 @@ void dotChaser()
         uBit.sleep(1);
     }
     
-    // Clear display and set brightnes back to full.
+    // Clear display and set brightness back to full.
     uBit.display.image.clear();
     uBit.display.setBrightness(255);
     
@@ -661,7 +661,7 @@ void snake()
         
     while (1)
     {    
-        // Flash the food is necessary;       
+        // Flash the food if necessary;       
         uBit.display.image.setPixelValue(food.x, food.y, uBit.systemTime() % 1000 < 500 ? 0 : 255);
           
         int dx = uBit.accelerometer.getX();

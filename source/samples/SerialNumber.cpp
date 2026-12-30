@@ -9,7 +9,7 @@
 
 
 //
-// Configuration to map a given pin to it's associated NRF52 analog ID.
+// Configuration to map a given pin to its associated NRF52 analog ID.
 //
 static const KeyValueTableEntry nrf52_id_to_mic_config_data[] = {
     {2,PIEZO_MIC},

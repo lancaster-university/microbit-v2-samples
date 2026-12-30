@@ -39,7 +39,7 @@ void stream_test_getValue_interval() {
         assert( level > 0, "Detected level appears to be zero? Defective hardware?" );
         uBit.sleep( CODAL_STREAM_IDLE_TIMEOUT_MS / 2 );
     }
-    uBit.sleep( CODAL_STREAM_IDLE_TIMEOUT_MS * 2 ); // Ensure we go quiscient
+    uBit.sleep( CODAL_STREAM_IDLE_TIMEOUT_MS * 2 ); // Ensure we go quiescent
     assert( uBit.audio.isMicrophoneEnabled() == false, "Microphone should be shut down after 2 * CODAL_STREAM_IDLE_TIMEOUT_MS" );
     assert( uBit.audio.mic->output.isFlowing() == false, "isFlowing() should be false after 2 * CODAL_STREAM_IDLE_TIMEOUT_MS" );
     assert_pass( NULL );

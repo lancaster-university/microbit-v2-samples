@@ -103,7 +103,7 @@ NoiseProfiler::printResults()
 
 /**
 * Determines the state of the test
-* @return true if the test is complete, fasle otherwise
+* @return true if the test is complete, false otherwise
 */
 bool 
 NoiseProfiler::isDone()

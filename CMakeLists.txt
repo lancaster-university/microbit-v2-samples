@@ -31,7 +31,7 @@ if (NOT "${BUILD_TOOL}" STRGREATER "")
 endif()
 
 #
-# Supress unecessary (and often inaccurate) validity check of the toolchain
+# Suppress unnecessary (and often inaccurate) validity check of the toolchain
 #
 set(CMAKE_C_COMPILER_WORKS 1)
 set(CMAKE_CXX_COMPILER_WORKS 1)
@@ -81,7 +81,7 @@ SET(CODAL_OUTPUT_NAME ${device.device})
 SET(CODAL_TARGET_PROCESSOR ${device.processor})
 SET(CODAL_TARGET_CPU_ARCHITECTURE ${device.architecture})
 
-# if this is the first build, lets copy a sample main.cpp from the target if available.
+# if this is the first build, let's copy a sample main.cpp from the target if available.
 if(NOT EXISTS ${CMAKE_CURRENT_LIST_DIR}/${CODAL_APP_SOURCE_DIR} AND EXISTS ${CMAKE_CURRENT_LIST_DIR}/${LIB_DEST}/${codal.target.name}/samples/main.cpp)
     FILE(COPY ${CMAKE_CURRENT_LIST_DIR}/${LIB_DEST}/${codal.target.name}/samples/main.cpp DESTINATION ${CMAKE_CURRENT_LIST_DIR}/${CODAL_APP_SOURCE_DIR})
 endif()
@@ -192,7 +192,7 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -I\"${PLATFORM_INCLUDES_PATH}\"")
 # a define for cmake if statements to detect if within the CODAL build environment
 set(CODAL_BUILD_SYSTEM TRUE)
 
-# a define specificying common utils used in codal
+# a define specifying common utils used in codal
 set(CODAL_UTILS_LOCATION "${PROJECT_SOURCE_DIR}/utils/cmake/util.cmake")
 
 # this variable is used in the linking step of the final binary.
@@ -261,7 +261,7 @@ if ("${BUILD_TOOL}" STRGREATER "")
 endif()
 
 #
-# Supress the addition of implicit linker flags (such as -rdynamic)
+# Suppress the addition of implicit linker flags (such as -rdynamic)
 #
 set(CMAKE_SHARED_LIBRARY_LINK_C_FLAGS "")
 set(CMAKE_SHARED_LIBRARY_LINK_CXX_FLAGS "")

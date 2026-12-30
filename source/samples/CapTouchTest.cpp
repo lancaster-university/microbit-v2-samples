@@ -149,7 +149,7 @@ cap_touch_test()
 
         uBit.display.image.setPixelValue(2,4,uBit.logo.isPressed() ? 255 : 0);
 
-        // Only useful is pins are placed in capacitative mode...
+        // Only useful if pins are placed in capacitative mode...
         if (uBit.buttonA.isPressed())
         {
             uBit.io.P0.touchCalibrate();
@@ -170,7 +170,7 @@ cap_touch_test_raw()
     uBit.messageBus.listen(MICROBIT_ID_BUTTON_B, MICROBIT_BUTTON_EVT_CLICK, onPrint);
 
     // If main exits, there may still be other fibers running or registered event handlers etc.
-    // Simply release this fiber, which will mean we enter the scheduler. Worse case, we then
+    // Simply release this fiber, which will mean we enter the scheduler. Worst case, we then
     // sit in the idle task forever, in a power efficient sleep.
 
     int t, t0, t1, t2;

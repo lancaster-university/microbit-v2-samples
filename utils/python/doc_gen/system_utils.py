@@ -58,7 +58,7 @@ class SystemUtils:
                 shutil.rmtree(os.path.join(root, d))
 
     ###
-    # this files from one location to another
+    # copies files from one location to another
     ###
     def copy_files(self, from_dir, to_dir, pattern):
 

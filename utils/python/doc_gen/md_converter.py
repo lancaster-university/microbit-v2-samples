@@ -51,7 +51,7 @@ class MarkdownConverter:
     ###
     # given a member function, this function derives the alternative versions
     #
-    # @param member_func the member function that is required to be derrived
+    # @param member_func the member function that is required to be derived
     #
     # @return a list of function dictionaries that contain the alternatives, based on the original
     ###

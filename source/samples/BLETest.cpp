@@ -30,7 +30,7 @@ DEALINGS IN THE SOFTWARE.
 extern MicroBit uBit;
 MicroBitUARTService *uart;
 
-// we use events abd the 'connected' variable to keep track of the status of the Bluetooth connection
+// we use events and the 'connected' variable to keep track of the status of the Bluetooth connection
 static void onConnected(MicroBitEvent)
 {
     uBit.display.print("C");
@@ -112,7 +112,7 @@ void ble_test()
         uBit.compass.calibrate();
 
     // If main exits, there may still be other fibers running or registered event handlers etc.
-    // Simply release this fiber, which will mean we enter the scheduler. Worse case, we then
+    // Simply release this fiber, which will mean we enter the scheduler. Worst case, we then
     // sit in the idle task forever, in a power efficient sleep.
     release_fiber();
 }

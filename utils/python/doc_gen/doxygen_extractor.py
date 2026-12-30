@@ -27,7 +27,7 @@ class DoxygenExtractor:
         self.working_dir = working_dir
 
     ###
-    # this function copies headers recursively from a source director to a destination
+    # this function copies headers recursively from a source directory to a destination
     # directory.
     ###
     def get_headers(self, from_dir, to_dir):
@@ -103,14 +103,14 @@ class DoxygenExtractor:
     #     'value':''
     # }
     #
-    # @note this would be more useful if it return the value, it currently does not.
+    # @note this would be more useful if it returned the value, it currently does not.
     ###
     def extract_default(self, element):
         ref = element.find("ref")
         return {'name':' '.join(element.itertext()), 'value':''}
 
     ###
-    # extracts a member function form the xml document
+    # extracts a member function from the xml document
     #
     # @param root the document root
     # @param xml_element the member function xml element.

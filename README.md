@@ -48,14 +48,14 @@ To omit the final output stage (for CI, for example) run without the `--output` 
 - The hex file will be built `MICROBIT.hex` and placed in the root folder.
 
 # Developing
-You will find a simple main.cpp in the `source` folder which you can edit. CODAL will also compile any other C/C++ header files our source files with the extension `.h .c .cpp` it finds in the source folder.
+You will find a simple main.cpp in the `source` folder which you can edit. CODAL will also compile any other C/C++ header files or source files with the extension `.h .c .cpp` it finds in the source folder.
 
-The `samples` folder contains a number of simple sample programs that utilise you may find useful.
+The `samples` folder contains a number of simple sample programs that you may find useful.
 
 ## Developer codal.json
 
-There is an example `coda.dev.json` file which enables "developer builds" (clones dependencies from the latest commits, instead of the commits locked in the `codal-microbit-v2` tag), and adds extra CODAL flags that enable debug data to be printed to serial.
-To use it, simply copy the additional json entries into your `codal.json` file, or you can replace the file completely (`mv coda.dev.json codal.json`).
+There is an example `codal.dev.json` file which enables "developer builds" (clones dependencies from the latest commits, instead of the commits locked in the `codal-microbit-v2` tag), and adds extra CODAL flags that enable debug data to be printed to serial.
+To use it, simply copy the additional json entries into your `codal.json` file, or you can replace the file completely (`mv codal.dev.json codal.json`).
 
 # Debugging
 If you are using Visual Studio Code, there is a working debugging environment already set up for you, allowing you to set breakpoints and observe the micro:bit's memory. To get it working, follow these steps:
