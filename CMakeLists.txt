@@ -175,16 +175,16 @@ if("${device.linker_flags}" STRGREATER "")
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${device.linker_flags}")
 endif()
 
-# create a header file from the definitions specified in JSON
-if("${CODAL_DEFINITIONS}" STRGREATER "")
-    set(EXTRA_INCLUDES_NEW_PATH "${PROJECT_SOURCE_DIR}/build/codal_extra_definitions_new.h")
-    set(EXTRA_INCLUDES_PATH "${PROJECT_SOURCE_DIR}/build/codal_extra_definitions.h")
-    file(WRITE "${EXTRA_INCLUDES_NEW_PATH}" ${CODAL_DEFINITIONS})
-    configure_file(${EXTRA_INCLUDES_NEW_PATH} ${EXTRA_INCLUDES_PATH} COPYONLY)
+# create header file containing the definitions specified in codal.json and target.json
+# targets can append definitions to EXTRA_INCLUDES_PATH during add_subdirectory()
+# EXTRA_INCLUDES_PATH file will always end up with an updated timestamp, that could trigger recompilations
+# so, EXTRA_INCLUDES_PATH will be copied into EXTRA_INCLUDES_FINAL_PATH after add_subdirectory()
+set(EXTRA_INCLUDES_PATH "${PROJECT_SOURCE_DIR}/build/codal_extra_definitions_new.h")
+set(EXTRA_INCLUDES_FINAL_PATH "${PROJECT_SOURCE_DIR}/build/codal_extra_definitions.h")
+file(WRITE "${EXTRA_INCLUDES_PATH}" ${CODAL_DEFINITIONS})
 
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -include \"${EXTRA_INCLUDES_PATH}\"")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -include \"${EXTRA_INCLUDES_PATH}\"")
-endif()
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -include \"${EXTRA_INCLUDES_FINAL_PATH}\"")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -include \"${EXTRA_INCLUDES_FINAL_PATH}\"")
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -I\"${PLATFORM_INCLUDES_PATH}\"")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -I\"${PLATFORM_INCLUDES_PATH}\"")
@@ -250,6 +250,9 @@ foreach(dep ${CODAL_DEPS})
     message("${BoldGreen}Using library: ${dep}${ColourReset}")
     add_subdirectory("${PROJECT_SOURCE_DIR}/${LIB_DEST}/${dep}")
 endforeach()
+
+# preserves the EXTRA_INCLUDES_FINAL_PATH timestamp when file contents haven't changed
+configure_file("${EXTRA_INCLUDES_PATH}" "${EXTRA_INCLUDES_FINAL_PATH}" COPYONLY)
 
 #finally, find sources and includes of the application, and create a target.
 RECURSIVE_FIND_DIR(INCLUDE_DIRS "${PROJECT_SOURCE_DIR}/${CODAL_APP_SOURCE_DIR}" "*.h")
